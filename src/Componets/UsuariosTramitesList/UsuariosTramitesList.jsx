@@ -63,6 +63,7 @@ export default function UsuariosTramitesList() {
                     <label htmlFor="rolUsuario">Rol:</label>
                     <select id="rolUsuario" name="rolUsuario"
                     defaultValue={usuarioTramiteSeleccionado ? usuarioTramiteSeleccionado.rolUsuario : ""}>
+                        <option value="Titular">Titular</option>
                         <option value="Comprador">Comprador</option>
                         <option value="Vendedor">Vendedor</option>
                         <option value="Solicitante">Solicitante</option>

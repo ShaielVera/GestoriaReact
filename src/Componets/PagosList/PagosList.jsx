@@ -63,6 +63,10 @@ export default function PagosList() {
                         {turnos.map((turno) => (
                             <option key={turno.id} value={turno.id}>{turno.fecha} {turno.hora.substring(0, 5)} - {turno.tramite?.tipoTramite}</option>
                         ))}
+                        {/* si el turno del pago ya se cerro (pago "Pagado"), no esta en la lista: lo agregamos para no perderlo */}
+                        {pagoSeleccionado && !turnos.some((turno) => turno.id === pagoSeleccionado.turnoId) && (
+                            <option value={pagoSeleccionado.turnoId}>{pagoSeleccionado.turno?.fecha} {pagoSeleccionado.turno?.hora?.substring(0, 5)} - {pagoSeleccionado.turno?.tramite?.tipoTramite}</option>
+                        )}
                     </select>
                 </CardContent>
                 <CardActions sx={{ justifyContent: "center" }}>
